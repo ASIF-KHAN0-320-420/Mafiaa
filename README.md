@@ -1,15 +1,7 @@
 ## ⚡ INSTALL TOOL ON TERMUX
 
 
-## Update Packages
 
-- `pkg update`
-- `pkg upgrade`
-
-## Install Python and Git
-
-- `pkg install python`
-- `pkg install git`
 
 ## Install Requirements
 
@@ -25,4 +17,4 @@
 - `git clone https://github.com/ASIF-KHAN0-320-420/Mafiaa`
 - `cd Mafiaa`
 
-- `python Mafia.py`
+- `python Omy_yes.py`
