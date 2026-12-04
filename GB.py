@@ -1,0 +1,2 @@
+import EE
+EE.main()
