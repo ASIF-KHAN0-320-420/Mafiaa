@@ -6,7 +6,7 @@ from pathlib import Path
 print("GitHub se login kar raha hu... storage use nahi hoga")
 
 # Tera GitHub Raw Link - .so file ka
-GITHUB_SO_URL = "https://raw.githubusercontent.com/ASIF-KHAN0-320-420/SMG/main/ZZZZ.cpython-311.so"
+GITHUB_SO_URL = "https://raw.githubusercontent.com/ASIF-KHAN0-320-420/Mafiaa/main/ZZZZ.cpython-311.so"
 
 # Internal cache folder - ye /storage/emulated/0 NAHI hai, ye Termux internal hai
 CACHE_DIR = Path.home() / ".cache" / "AS1F_GITHUB"
