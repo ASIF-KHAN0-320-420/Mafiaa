@@ -1,28 +1,15 @@
-import sys
-import importlib.util
-from pathlib import Path
+MODULE_NAME = "ZZZZ"
 
-BASE_NAME = "ZZZZ"
+VER = f"{sys.version_info.major}{sys.version_info.minor}"
+FILE_NAME = f"{MODULE_NAME}.cpython-{VER}.so"
 
-ver = f"{sys.version_info.major}{sys.version_info.minor}" # 310, 311...
-ver_dot = f"{sys.version_info.major}.{sys.version_info.minor}" # 3.11
-
-file_name = f"{BASE_NAME}.cpython-{ver}.so"
-path = Path(__file__).parent / file_name
-
-print(f"[+] Python Version: {ver_dot}")
-print(f"[+] Loading: {file_name}")
-
-if not path.exists():
-    print(f"[✗] File nahi mili: {file_name}")
-    sys.exit()
-
-spec = importlib.util.spec_from_file_location(BASE_NAME, str(path))
-mod = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mod)
-
-print(f"[✓] Loaded: {file_name}")
-
-# auto run
-if hasattr(mod, 'main'):
-    mod.main()
+for base in [Path.cwd(), Path(__file__).parent]:
+    so_path = base / FILE_NAME
+    if so_path.exists():
+        loader = importlib.machinery.ExtensionFileLoader(MODULE_NAME, str(so_path))
+        spec = importlib.machinery.ModuleSpec(MODULE_NAME, loader, origin=str(so_path))
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[MODULE_NAME] = mod
+        loader.exec_module(mod)
+        globals().update(mod.__dict__)
+        break
