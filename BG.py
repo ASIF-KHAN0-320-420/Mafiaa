@@ -1,1 +1,2 @@
-
+import ZZZZ
+ZZZZ.main()
