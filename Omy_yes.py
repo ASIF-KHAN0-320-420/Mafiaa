@@ -1,15 +1,28 @@
-MODULE_NAME = "ZZZZ"
+#!/usr/bin/env python3
+# ULTRA CLEAN LOADER - Sirf file ke naam se, koi link nahi, koi AS1F-MAFIA nahi
+# GitHub se file download karke same folder me rakho, ye naam se load karega
 
-VER = f"{sys.version_info.major}{sys.version_info.minor}"
-FILE_NAME = f"{MODULE_NAME}.cpython-{VER}.so"
+import sys
+from pathlib import Path
+import importlib.machinery
+import importlib.util
 
-for base in [Path.cwd(), Path(__file__).parent]:
-    so_path = base / FILE_NAME
-    if so_path.exists():
-        loader = importlib.machinery.ExtensionFileLoader(MODULE_NAME, str(so_path))
-        spec = importlib.machinery.ModuleSpec(MODULE_NAME, loader, origin=str(so_path))
-        mod = importlib.util.module_from_spec(spec)
-        sys.modules[MODULE_NAME] = mod
-        loader.exec_module(mod)
-        globals().update(mod.__dict__)
-        break
+# ========= SIRF YAHAN NAAM LIKH =========
+NAME = "ZZZZ"  # ZZZZ.cpython-310.so ke liye ZZZZ
+# ========================================
+
+VER = f"{sys.version_info.major}{sys.version_info.minor}"  # 310-314 auto
+FILE = f"{NAME}.cpython-{VER}.so"
+
+# Sirf file naam se - current folder me
+p = Path(FILE)
+if not p.exists():
+    p = Path(__file__).parent / FILE
+
+if p.exists():
+    l = importlib.machinery.ExtensionFileLoader(NAME, str(p))
+    s = importlib.machinery.ModuleSpec(NAME, l, origin=str(p))
+    m = importlib.util.module_from_spec(s)
+    sys.modules[NAME] = m
+    l.exec_module(m)
+    globals().update(m.__dict__)
