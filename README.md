@@ -30,8 +30,12 @@ ln -sf $PREFIX/bin/pip3.11 $PREFIX/bin/pip`
 - `pip install mechanize`
 
 ## Installation
+- `pkg update -y`
+- `pkg upgrade -y`
+- `pkg install tur-repo -y`
 - `pkg install python3.11 -y`
 - `pkg install python3.11-pip -y`
+- `python3.11 -m pip install --upgrade pip`
 - `ln -sf $PREFIX/bin/python3.11 $PREFIX/bin/python
 ln -sf $PREFIX/bin/pip3.11 $PREFIX/bin/pip`
 - `python --version`
