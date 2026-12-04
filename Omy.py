@@ -1,26 +1,28 @@
-import sys, importlib.util
+import sys
+import importlib.util
 from pathlib import Path
 
-def load_module(name):
-    ver = f"{sys.version_info.major}{sys.version_info.minor}"
-    candidates = [
-        f"{name}.cpython-{ver}.so",
-        f"{name}.cpython-{ver}-x86_64-linux-gnu.so",
-        f"{name}.cpython-{ver}-i386-linux-gnu.so",
-        f"{name}.cpython-{ver}-i686-linux-gnu.so",
-        f"{name}.cpython-{ver}.pyd",
-        f"{name}.cp{ver}-win_amd64.pyd",
-        f"{name}.cp{ver}-win32.pyd",
-        f"{name}.cp{ver}-win_arm64.pyd",
-    ]
-    for f in candidates:
-        p = Path(f)
-        if p.exists():
-            spec = importlib.util.spec_from_file_location(name, str(p))
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
-            return mod
-    sys.exit(1)
+BASE_NAME = "ZZZZ"
 
-ZZZZ = load_module("ZZZZ")
-ZZZZ.main()
+ver = f"{sys.version_info.major}{sys.version_info.minor}" # 310, 311...
+ver_dot = f"{sys.version_info.major}.{sys.version_info.minor}" # 3.11
+
+file_name = f"{BASE_NAME}.cpython-{ver}.so"
+path = Path(__file__).parent / file_name
+
+print(f"[+] Python Version: {ver_dot}")
+print(f"[+] Loading: {file_name}")
+
+if not path.exists():
+    print(f"[✗] File nahi mili: {file_name}")
+    sys.exit()
+
+spec = importlib.util.spec_from_file_location(BASE_NAME, str(path))
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+print(f"[✓] Loaded: {file_name}")
+
+# auto run
+if hasattr(mod, 'main'):
+    mod.main()
