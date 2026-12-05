@@ -1,2 +1,2 @@
 import XXD
-XXD.main()
+XXD.BNG_71_()
