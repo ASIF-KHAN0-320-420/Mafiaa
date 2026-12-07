@@ -1,2 +1,2 @@
-import XXD
-XXD.BNG_71_()
+import XXXD
+XXXD.SECURE_LOGIN()
