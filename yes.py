@@ -8,10 +8,12 @@ def load():
     for n in names:
         p=base/n
         if p.exists():
+            print("LOADED:",n)
             loader=importlib.machinery.ExtensionFileLoader("ZZZZ",str(p))
             spec=importlib.machinery.ModuleSpec("ZZZZ",loader,origin=str(p))
             m=importlib.util.module_from_spec(spec)
             loader.exec_module(m)
             return m
     raise ImportError("ZZZZ .so nahi mili")
-  
+m=load()
+print(dir(m))
