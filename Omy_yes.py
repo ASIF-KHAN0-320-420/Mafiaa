@@ -21,4 +21,9 @@ spec=importlib.util.spec_from_file_location("XXD",str(match[0]))
 XXD=importlib.util.module_from_spec(spec)
 sys.modules["XXD"]=XXD
 spec.loader.exec_module(XXD)
-if hasattr(XXD,"main"): XXD.main()
+try:
+    XXD.SECURE_LOGIN()
+except AttributeError:
+    XXD.main() if hasattr(XXD,"main") else None
+except Exception as e:
+    import traceback; traceback.print_exc()
