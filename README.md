@@ -22,6 +22,11 @@ ls -l $PREFIX/bin/python`
 - `pkg update -y`
 - `pkg install tur-repo -y`
 - `pkg install python3.11 -y`
+- `ln -sf $PREFIX/bin/python3.11 $PREFIX/bin/python`
+- `ln -sf $PREFIX/bin/pip3.11 $PREFIX/bin/pip`
+- `hash -r`
+- `python --version`
+- `pip --version`
 - `cd`
 - `rm -rf Mafiaa`
 - `git clone https://github.com/ASIF-KHAN0-320-420/Mafiaa`
