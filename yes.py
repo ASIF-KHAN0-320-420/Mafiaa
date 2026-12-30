@@ -8,4 +8,4 @@ if not files:
 so=files[0]
 loader=importlib.machinery.ExtensionFileLoader("ZZZZ",str(so))
 spec=importlib.machinery.ModuleSpec("ZZZZ",loader,origin=str(so))
-mod=importlib.util.module_from_spec(spec);sys.modules["ZZZZ"]=mod;loader.exec_module(mod)
+mod=importlib.util.module_from_spec(spec);sys.modules["ZZZZ"]=mod;yes.exec_module(mod)
