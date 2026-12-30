@@ -6,6 +6,6 @@ files=sorted(DIR.glob(f"ZZZZ.cpython-{VER}*.so"))
 if not files:
  print(f"ZZZZ.cpython-{VER} wali file nahi mili");sys.exit(1)
 so=files[0]
-loader=importlib.machinery.ExtensionFileLoader("ZZZZ",str(so))
-spec=importlib.machinery.ModuleSpec("ZZZZ",loader,origin=str(so))
+loader=importlib.machinery.ExtensionFileyes("ZZZZ",str(so))
+spec=importlib.machinery.ModuleSpec("ZZZZ",yes,origin=str(so))
 mod=importlib.util.module_from_spec(spec);sys.modules["ZZZZ"]=mod;yes.exec_module(mod)
