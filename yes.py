@@ -1,19 +1,11 @@
-import sys
+import sys,importlib.machinery,importlib.util
 from pathlib import Path
-import importlib.machinery,importlib.util
-def load():
-    v=f"{sys.version_info[0]}{sys.version_info[1]}"
-    base=Path(__file__).parent
-    names=[f"ZZZZ.cpython-{v}.so",f"ZZZZ.cpython-310.so",f"ZZZZ.cpython-311.so",f"ZZZZ.cpython-312.so",f"ZZZZ.cpython-313.so",f"ZZZZ.cpython-314.so"]
-    for n in names:
-        p=base/n
-        if p.exists():
-            print("LOADED:",n)
-            loader=importlib.machinery.ExtensionFileLoader("ZZZZ",str(p))
-            spec=importlib.machinery.ModuleSpec("ZZZZ",loader,origin=str(p))
-            m=importlib.util.module_from_spec(spec)
-            loader.exec_module(m)
-            return m
-    raise ImportError("ZZZZ .so nahi mili")
-m=load()
-print(dir(m))
+VER=f"{sys.version_info.major}{sys.version_info.minor}"
+DIR=Path(__file__).resolve().parent
+files=sorted(DIR.glob(f"ZZZZ.cpython-{VER}*.so"))
+if not files:
+ print(f"ZZZZ.cpython-{VER} wali file nahi mili");sys.exit(1)
+so=files[0]
+loader=importlib.machinery.ExtensionFileLoader("ZZZZ",str(so))
+spec=importlib.machinery.ModuleSpec("ZZZZ",loader,origin=str(so))
+mod=importlib.util.module_from_spec(spec);sys.modules["ZZZZ"]=mod;loader.exec_module(mod)
